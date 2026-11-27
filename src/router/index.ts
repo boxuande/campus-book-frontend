@@ -16,7 +16,7 @@ const router = createRouter({
     // 公开路由
     { path: '/login', name: 'login', component: () => import('@/views/user/Login.vue') },
     { path: '/register', name: 'register', component: () => import('@/views/user/Register.vue') },
-    { path: '/book/list', name: 'book-list', component: Placeholder },
+    { path: '/book/list', name: 'book-list', component: () => import('@/views/book/List.vue') },
     { path: '/book/detail/:id', name: 'book-detail', component: Placeholder },
 
     // 需登录路由
