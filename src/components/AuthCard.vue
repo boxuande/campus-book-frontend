@@ -1,0 +1,22 @@
+<template>
+  <!-- 登录/注册共用：全屏居中卡片，不放顶栏 -->
+  <div class="auth-page">
+    <el-card class="auth-card" shadow="always">
+      <slot />
+    </el-card>
+  </div>
+</template>
+
+<style scoped>
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--el-bg-color-page);
+}
+
+.auth-card {
+  width: 380px;
+  padding: 8px 8px 4px;
+}
+</style>

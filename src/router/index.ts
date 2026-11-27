@@ -14,8 +14,8 @@ const router = createRouter({
     { path: '/', redirect: '/book/list' },
 
     // 公开路由
-    { path: '/login', name: 'login', component: () => import('@/views/user/LoginView.vue') },
-    { path: '/register', name: 'register', component: Placeholder },
+    { path: '/login', name: 'login', component: () => import('@/views/user/Login.vue') },
+    { path: '/register', name: 'register', component: () => import('@/views/user/Register.vue') },
     { path: '/book/list', name: 'book-list', component: Placeholder },
     { path: '/book/detail/:id', name: 'book-detail', component: Placeholder },
 
