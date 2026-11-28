@@ -1,20 +1,12 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import request from '@/utils/request'
+import { getMe, type UserInfo } from '@/api/user'
 import { removeToken } from '@/utils/auth'
 import { useUnreadStore } from '@/stores/unread'
 import router from '@/router'
 
-/** 后端 UserVO（不含密码），返回体字段以登录/详情接口为准 */
-export interface UserInfo {
-  id: number
-  username: string
-  nickname: string | null
-  avatar: string | null
-  phone: string | null
-  creditScore: number | null
-  createTime: string | null
-}
+// UserInfo 类型定义在 api/user.ts（与本 store 保持同形），此处兼容性再导出
+export type { UserInfo }
 
 export const useUserStore = defineStore('user', () => {
   /** 当前登录用户，null 表示未拉取/未登录 */
@@ -25,8 +17,7 @@ export const useUserStore = defineStore('user', () => {
 
   /** 拉取当前登录用户信息：GET /api/user/me */
   async function fetchUserInfo(): Promise<UserInfo> {
-    // 第二个泛型参数让返回类型等于解包后的 data 而非 AxiosResponse
-    const data = await request.get<UserInfo, UserInfo>('/user/me')
+    const data = await getMe()
     userInfo.value = data
     return data
   }

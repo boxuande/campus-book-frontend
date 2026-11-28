@@ -20,6 +20,8 @@ const isEdit = computed(() => editId !== null)
 
 const formRef = ref<FormInstance>()
 const submitting = ref(false)
+/** 编辑模式回填中 */
+const loadingDetail = ref(false)
 
 const form = reactive({
   title: '',
@@ -50,6 +52,7 @@ watch(
 )
 
 async function loadForEdit() {
+  loadingDetail.value = true
   try {
     const data = await getBookDetail(editId!)
     form.title = data.title
@@ -60,6 +63,8 @@ async function loadForEdit() {
     form.description = data.description ?? ''
   } catch {
     // 详情拉取失败由拦截器提示，表单留空可改
+  } finally {
+    loadingDetail.value = false
   }
 }
 
@@ -105,7 +110,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="publish-page">
+  <div v-loading="loadingDetail" class="publish-page">
     <el-card shadow="never">
       <h2 class="page-title">{{ isEdit ? '编辑商品' : '发布图书' }}</h2>
       <el-form

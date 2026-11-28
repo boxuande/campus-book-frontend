@@ -3,7 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
-import request from '@/utils/request'
+import { register } from '@/api/user'
 import AuthCard from '@/components/AuthCard.vue'
 
 const router = useRouter()
@@ -52,7 +52,7 @@ async function handleRegister() {
 
   loading.value = true
   try {
-    await request.post('/user/register', {
+    await register({
       username: form.username,
       password: form.password,
       nickname: form.nickname || undefined,

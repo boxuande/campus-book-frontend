@@ -301,4 +301,20 @@ onMounted(loadFirst)
   padding: 12px;
   border-top: 1px solid var(--el-border-color-lighter);
 }
+@media (max-width: 640px) {
+  .chat-page {
+    padding: 0;
+  }
+
+  /* 全宽卡片：贴边、去圆角 */
+  .chat-card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .msg-list {
+    height: calc(100vh - 132px);
+  }
+}
 </style>

@@ -2,15 +2,10 @@
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { FormInstance, FormRules } from 'element-plus'
-import request from '@/utils/request'
+import { login } from '@/api/user'
 import { setToken } from '@/utils/auth'
 import { useUserStore } from '@/stores/user'
 import AuthCard from '@/components/AuthCard.vue'
-
-/** 后端 LoginVO：token + 用户信息（用户信息由 fetchUserInfo 统一拉取） */
-interface LoginVO {
-  token: string
-}
 
 const route = useRoute()
 const router = useRouter()
@@ -35,7 +30,7 @@ async function handleLogin() {
 
   loading.value = true
   try {
-    const data = await request.post<LoginVO, LoginVO>('/user/login', form)
+    const data = await login(form)
     setToken(data.token)
     await userStore.fetchUserInfo()
     // 回跳守卫带来的 redirect 参数，缺省回列表页
