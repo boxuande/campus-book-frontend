@@ -17,7 +17,11 @@ const router = createRouter({
     { path: '/login', name: 'login', component: () => import('@/views/user/Login.vue') },
     { path: '/register', name: 'register', component: () => import('@/views/user/Register.vue') },
     { path: '/book/list', name: 'book-list', component: () => import('@/views/book/List.vue') },
-    { path: '/book/detail/:id', name: 'book-detail', component: Placeholder },
+    {
+      path: '/book/detail/:id',
+      name: 'book-detail',
+      component: () => import('@/views/book/Detail.vue'),
+    },
 
     // 需登录路由
     {

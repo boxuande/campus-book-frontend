@@ -36,3 +36,16 @@ export interface BookQuery {
 export function getBookList(params: BookQuery) {
   return request.get<PageResult<BookVO>, PageResult<BookVO>>('/book/list', { params })
 }
+
+/** 图书详情（后端 BookDetailVO，卖家电话仅登录可见） */
+export interface BookDetailVO extends BookVO {
+  description: string | null
+  originalPrice: string | null
+  /** 0下架 1在售 2已售出 */
+  status: number
+  sellerPhone: string | null
+}
+
+export function getBookDetail(id: number | string) {
+  return request.get<BookDetailVO, BookDetailVO>(`/book/detail/${id}`)
+}
