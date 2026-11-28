@@ -1,9 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getToken } from '@/utils/auth'
-import { h } from 'vue'
-
-/** 占位页面：正式页面后续实现（目前仅剩 /user/profile） */
-const Placeholder = { render: () => h('main', { style: 'display:grid;place-items:center;min-height:60vh' }, '页面建设中') }
 
 /** 路由表：公开路由无 meta；需登录路由 meta.requiresAuth = true */
 const router = createRouter({
@@ -68,7 +64,7 @@ const router = createRouter({
     {
       path: '/user/profile',
       name: 'user-profile',
-      component: Placeholder,
+      component: () => import('@/views/user/UserProfile.vue'),
       meta: { requiresAuth: true },
     },
 

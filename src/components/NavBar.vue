@@ -24,7 +24,10 @@ const NAV_LINKS = [
   { path: '/book/my', label: '我的发布' },
   { path: '/order/my-buy', label: '我的订单' },
   { path: '/message/conversations', label: '消息' },
+  { path: '/user/profile', label: '个人中心' },
 ]
+/** 未登录不展示「个人中心」（进守卫会弹回登录页，无意义） */
+const visibleLinks = computed(() => NAV_LINKS.filter((l) => l.path !== '/user/profile' || userStore.isLoggedIn))
 watch(
   () => route.fullPath,
   () => {
@@ -61,10 +64,12 @@ watch(
 
       <div class="right desktop-only">
         <template v-if="userStore.isLoggedIn">
-          <el-avatar :size="28" :src="userStore.userInfo?.avatar || undefined" class="me-avatar">
-            {{ (userStore.userInfo?.nickname || userStore.userInfo?.username || '用')[0] }}
-          </el-avatar>
-          <span class="nickname">{{ userStore.userInfo?.nickname || userStore.userInfo?.username || '用户' }}</span>
+          <RouterLink to="/user/profile" class="me-link" title="个人中心">
+            <el-avatar :size="28" :src="userStore.userInfo?.avatar || undefined" class="me-avatar">
+              {{ (userStore.userInfo?.nickname || userStore.userInfo?.username || '用')[0] }}
+            </el-avatar>
+            <span class="nickname">{{ userStore.userInfo?.nickname || userStore.userInfo?.username || '用户' }}</span>
+          </RouterLink>
           <el-button link type="danger" @click="userStore.logout()">退出登录</el-button>
         </template>
         <template v-else>
@@ -85,7 +90,7 @@ watch(
   <el-drawer v-model="mobileOpen" title="校园书摊" size="70%">
     <nav class="drawer-nav">
       <RouterLink
-        v-for="link in NAV_LINKS"
+        v-for="link in visibleLinks"
         :key="link.path"
         :to="link.path"
         class="drawer-link"
@@ -176,6 +181,13 @@ watch(
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+}
+
+.me-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .me-avatar {
