@@ -14,6 +14,8 @@ export interface UserInfo {
   avatar: string | null
   phone: string | null
   creditScore: number | null
+  /** 角色:0普通用户,1管理员 */
+  role: 0 | 1
   createTime: string | null
 }
 

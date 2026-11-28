@@ -10,8 +10,13 @@ const route = useRoute()
 const userStore = useUserStore()
 const unreadStore = useUnreadStore()
 
-/** 登录/注册页不显示导航 */
-const showNav = computed(() => route.path !== '/login' && route.path !== '/register')
+/** 登录/注册页与管理后台（有自己的壳）不显示用户侧导航 */
+const showNav = computed(
+  () =>
+    route.path !== '/login' &&
+    route.path !== '/register' &&
+    !route.path.startsWith('/admin'),
+)
 
 let pollTimer: number | undefined
 

@@ -27,7 +27,12 @@ const NAV_LINKS = [
   { path: '/user/profile', label: '个人中心' },
 ]
 /** 未登录不展示「个人中心」（进守卫会弹回登录页，无意义） */
-const visibleLinks = computed(() => NAV_LINKS.filter((l) => l.path !== '/user/profile' || userStore.isLoggedIn))
+const visibleLinks = computed(() =>
+  NAV_LINKS.filter((l) => l.path !== '/user/profile' || userStore.isLoggedIn).concat(
+    // 仅管理员展示「管理后台」入口
+    userStore.userInfo?.role === 1 ? [{ path: '/admin/stats', label: '管理后台' }] : [],
+  ),
+)
 watch(
   () => route.fullPath,
   () => {
@@ -60,6 +65,7 @@ watch(
             消息
           </el-badge>
         </el-menu-item>
+        <el-menu-item v-if="userStore.userInfo?.role === 1" index="/admin/stats">管理后台</el-menu-item>
       </el-menu>
 
       <div class="right desktop-only">
