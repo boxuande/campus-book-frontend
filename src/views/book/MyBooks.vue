@@ -12,6 +12,7 @@ import {
 } from '@/api/book'
 import { fmtAmount } from '@/views/order/status'
 import EmptyState from '@/components/EmptyState.vue'
+import BookCover from '@/components/BookCover.vue'
 
 const router = useRouter()
 
@@ -93,7 +94,7 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="my-books-page">
+  <div class="my-books-page page-wide">
     <el-card shadow="never">
       <el-tabs :model-value="tabName" @tab-change="onTabChange">
         <el-tab-pane label="全部" name="" />
@@ -105,11 +106,9 @@ onMounted(load)
       <div v-loading="loading" class="grid-wrap">
         <el-row :gutter="16" v-if="list.length > 0">
           <el-col v-for="b in list" :key="b.id" :xs="24" :sm="12" :md="8" :lg="6">
-            <el-card shadow="hover" class="book-card">
+            <div class="book-card paper-card">
               <div class="cover-wrap" @click="router.push(`/book/detail/${b.id}`)">
-                <img v-if="b.coverImg" class="cover" :src="b.coverImg" :alt="b.title" loading="lazy" />
-                <!-- 封面缺失兜底（商品刚删除等场景） -->
-                <div v-else class="cover" aria-hidden="true"></div>
+                <BookCover :src="b.coverImg" :title="b.title" size="sm" />
                 <el-tag class="status-tag" :type="statusTagType(b.statusText)" size="small">
                   {{ b.statusText }}
                 </el-tag>
@@ -133,7 +132,7 @@ onMounted(load)
                   <el-button size="small" type="danger" plain @click="doRemove(b)">删除</el-button>
                 </div>
               </div>
-            </el-card>
+            </div>
           </el-col>
         </el-row>
         <EmptyState v-else-if="!loading" description="还没有发布过图书">
@@ -156,31 +155,18 @@ onMounted(load)
 </template>
 
 <style scoped>
-.my-books-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .grid-wrap {
   min-height: 300px;
 }
 
 .book-card {
+  overflow: hidden;
   margin-bottom: 16px;
 }
 
 .cover-wrap {
   position: relative;
   cursor: pointer;
-}
-
-.cover {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 4px;
-  background: var(--el-fill-color-light);
 }
 
 .status-tag {
@@ -201,7 +187,7 @@ onMounted(load)
 }
 
 .price {
-  color: var(--el-color-danger);
+  color: var(--price-color);
   font-weight: 700;
   margin: 4px 0;
 }

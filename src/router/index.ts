@@ -13,20 +13,20 @@ const router = createRouter({
     { path: '/', redirect: '/book/list' },
 
     // 公开路由
-    { path: '/login', name: 'login', component: () => import('@/views/user/Login.vue') },
-    { path: '/register', name: 'register', component: () => import('@/views/user/Register.vue') },
-    { path: '/book/list', name: 'book-list', component: () => import('@/views/book/List.vue') },
+    { path: '/login', name: 'login', component: () => import('@/views/user/UserLogin.vue') },
+    { path: '/register', name: 'register', component: () => import('@/views/user/UserRegister.vue') },
+    { path: '/book/list', name: 'book-list', component: () => import('@/views/book/BookList.vue') },
     {
       path: '/book/detail/:id',
       name: 'book-detail',
-      component: () => import('@/views/book/Detail.vue'),
+      component: () => import('@/views/book/BookDetail.vue'),
     },
 
     // 需登录路由
     {
       path: '/book/publish',
       name: 'book-publish',
-      component: () => import('@/views/book/Publish.vue'),
+      component: () => import('@/views/book/BookPublish.vue'),
       meta: { requiresAuth: true },
     },
     {
@@ -56,13 +56,13 @@ const router = createRouter({
     {
       path: '/message/conversations',
       name: 'message-conversations',
-      component: () => import('@/views/message/Conversations.vue'),
+      component: () => import('@/views/message/MessageConversations.vue'),
       meta: { requiresAuth: true },
     },
     {
       path: '/message/chat/:userId',
       name: 'message-chat',
-      component: () => import('@/views/message/Chat.vue'),
+      component: () => import('@/views/message/MessageChat.vue'),
       meta: { requiresAuth: true },
     },
     {

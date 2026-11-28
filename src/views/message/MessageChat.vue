@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import { getChatMessages, sendMessage, type MessageVO } from '@/api/message'
 import { useUnreadStore } from '@/stores/unread'
@@ -124,7 +123,7 @@ onMounted(loadFirst)
 </script>
 
 <template>
-  <div class="chat-page">
+  <div class="chat-page page-narrow">
     <el-card shadow="never" class="chat-card" :body-style="{ padding: 0 }">
       <!-- 顶部：对方昵称 -->
       <div class="chat-head">
@@ -183,12 +182,6 @@ onMounted(loadFirst)
 </template>
 
 <style scoped>
-.chat-page {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .chat-card {
   display: flex;
   flex-direction: column;

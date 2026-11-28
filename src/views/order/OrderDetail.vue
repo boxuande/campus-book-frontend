@@ -30,9 +30,6 @@ const acting = ref(false)
 const isBuyer = computed(
   () => detail.value !== null && userStore.userInfo?.id === detail.value.buyerId,
 )
-const isSeller = computed(
-  () => detail.value !== null && userStore.userInfo?.id === detail.value.sellerId,
-)
 
 /** 对方信息：买家视角=卖家，卖家视角=买家 */
 const counterparty = computed(() => {
@@ -123,7 +120,7 @@ onMounted(load)
 </script>
 
 <template>
-  <div v-loading="loading" class="detail-page">
+  <div v-loading="loading" class="detail-page page-narrow">
     <!-- 无权访问 -->
     <template v-if="forbidden">
       <EmptyState description="无权查看该订单">
@@ -220,9 +217,6 @@ onMounted(load)
 
 <style scoped>
 .detail-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px;
   min-height: 300px;
 }
 

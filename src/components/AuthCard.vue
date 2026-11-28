@@ -18,5 +18,7 @@
 .auth-card {
   width: min(380px, calc(100vw - 32px));
   padding: 8px 8px 4px;
+  --el-card-bg-color: var(--paper-card-bg);
+  border-color: var(--el-border-color-lighter);
 }
 </style>

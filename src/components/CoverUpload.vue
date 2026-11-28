@@ -4,7 +4,7 @@ import { ElMessage } from 'element-plus'
 import { Loading, Plus } from '@element-plus/icons-vue'
 import { uploadFile } from '@/api/book'
 
-const props = defineProps<{
+defineProps<{
   /** 已上传的封面路径（v-model） */
   modelValue: string | null
 }>()

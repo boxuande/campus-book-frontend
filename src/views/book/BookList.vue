@@ -47,6 +47,14 @@ async function load() {
 }
 
 onMounted(load)
+
+/** 清空筛选回第 1 页重新请求 */
+function resetFilters() {
+  query.keyword = ''
+  query.category = ''
+  query.pageNum = 1
+  load()
+}
 </script>
 
 <template>
@@ -110,7 +118,9 @@ onMounted(load)
           </div>
         </el-col>
       </el-row>
-      <EmptyState v-else description="没有找到相关图书，换个关键词试试" />
+      <EmptyState v-else description="没有找到相关图书，换个关键词试试">
+        <el-button v-if="query.keyword || query.category" @click="resetFilters">清空筛选条件</el-button>
+      </EmptyState>
     </div>
 
     <!-- 分页：仅在有数据时显示 -->

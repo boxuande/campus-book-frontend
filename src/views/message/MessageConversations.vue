@@ -32,7 +32,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-loading="loading" class="conv-page">
+  <div v-loading="loading" class="conv-page page-narrow">
     <el-card shadow="never">
       <div class="page-head">
         <h2 class="title">消息</h2>
@@ -59,16 +59,15 @@ onMounted(() => {
           </div>
         </div>
       </template>
-      <EmptyState v-else-if="!loading" description="暂无消息" />
+      <EmptyState v-else-if="!loading" description="暂无消息，去商品页和卖家打个招呼吧">
+        <el-button type="primary" @click="router.push('/book/list')">去逛逛</el-button>
+      </EmptyState>
     </el-card>
   </div>
 </template>
 
 <style scoped>
 .conv-page {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 16px;
   min-height: 300px;
 }
 

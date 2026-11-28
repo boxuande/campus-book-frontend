@@ -13,6 +13,7 @@ import {
 } from '@/api/order'
 import { STATUS_FILTERS, STATUS_TAG_TYPE, fmtAmount, fmtTime } from './status'
 import EmptyState from '@/components/EmptyState.vue'
+import BookCover from '@/components/BookCover.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -116,7 +117,7 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="orders-page">
+  <div class="orders-page page-narrow">
     <el-card shadow="never">
       <el-tabs :model-value="activeTab" @tab-change="onTabChange">
         <el-tab-pane label="我买到的" name="buy" />
@@ -143,9 +144,10 @@ onMounted(load)
             class="order-card"
             @click="router.push(`/order/detail/${o.id}`)"
           >
-            <img v-if="o.bookCoverImg" class="cover" :src="o.bookCoverImg" :alt="o.bookTitle" loading="lazy" />
-            <!-- 商品被卖家删除后无封面，占位避免裂图 -->
-            <div v-else class="cover" aria-hidden="true"></div>
+            <div class="cover-box">
+              <!-- 商品被卖家删除后无封面，BookCover 兜底占位避免裂图 -->
+              <BookCover :src="o.bookCoverImg" :title="o.bookTitle || '已删商品'" size="sm" />
+            </div>
             <div class="mid">
               <p class="title">{{ o.bookTitle || '商品已删除' }}</p>
               <p class="meta">
@@ -176,7 +178,9 @@ onMounted(load)
             </div>
           </div>
         </template>
-        <EmptyState v-else-if="!loading" description="暂无相关订单" />
+        <EmptyState v-else-if="!loading" description="暂无相关订单">
+          <el-button type="primary" @click="router.push('/book/list')">去逛逛</el-button>
+        </EmptyState>
       </div>
 
       <div v-if="total > PAGE_SIZE" class="pagination-wrap">
@@ -194,12 +198,6 @@ onMounted(load)
 </template>
 
 <style scoped>
-.orders-page {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .filter-row {
   display: flex;
   align-items: center;
@@ -235,11 +233,10 @@ onMounted(load)
   box-shadow: var(--el-box-shadow-light);
 }
 
-.cover {
+.cover-box {
   width: 72px;
-  height: 96px;
-  object-fit: cover;
   border-radius: 6px;
+  overflow: hidden;
   flex-shrink: 0;
   background: var(--el-fill-color-light);
 }

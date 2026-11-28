@@ -110,7 +110,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-loading="loadingDetail" class="publish-page">
+  <div v-loading="loadingDetail" class="publish-page page-narrow">
     <el-card shadow="never">
       <h2 class="page-title">{{ isEdit ? '编辑商品' : '发布图书' }}</h2>
       <el-form
@@ -184,12 +184,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.publish-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .page-title {
   margin: 0 0 20px;
   text-align: center;
