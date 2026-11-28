@@ -39,19 +39,19 @@ const router = createRouter({
     {
       path: '/order/my-buy',
       name: 'order-my-buy',
-      component: Placeholder,
+      component: () => import('@/views/order/MyOrders.vue'),
       meta: { requiresAuth: true },
     },
     {
       path: '/order/my-sell',
       name: 'order-my-sell',
-      component: Placeholder,
+      component: () => import('@/views/order/MyOrders.vue'),
       meta: { requiresAuth: true },
     },
     {
       path: '/order/detail/:id',
       name: 'order-detail',
-      component: Placeholder,
+      component: () => import('@/views/order/OrderDetail.vue'),
       meta: { requiresAuth: true },
     },
     {

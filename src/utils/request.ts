@@ -44,7 +44,10 @@ request.interceptors.response.use(
       return Promise.reject(new Error(res.msg || '未登录'))
     }
     ElMessage.error(res.msg || '操作失败')
-    return Promise.reject(new Error(res.msg || '操作失败'))
+    // 业务码挂在 error 上，调用方可按 code 分支处理（如 403 无权限页）
+    const err = new Error(res.msg || '操作失败') as Error & { code?: number }
+    err.code = res.code
+    return Promise.reject(err)
   },
   (error) => {
     if (error.response?.status === 401) {
