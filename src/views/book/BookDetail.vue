@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { ArrowLeft } from '@element-plus/icons-vue'
 import {
   getBookDetail,
   getBookList,
@@ -51,6 +52,15 @@ const isSelf = computed(
   () => isLoggedIn.value && detail.value !== null && userStore.userInfo?.id === detail.value.sellerId,
 )
 const onSale = computed(() => detail.value?.status === 1)
+
+/** 返回上一页；从同类好书链进来能逐级退回，直接打开详情则回列表 */
+function goBack() {
+  if (window.history.state?.back) {
+    router.back()
+  } else {
+    router.push('/book/list')
+  }
+}
 
 async function load() {
   loading.value = true
@@ -171,6 +181,12 @@ watch(bookId, () => {
     </template>
 
     <template v-else-if="detail">
+      <div class="back-row">
+        <el-button text @click="goBack">
+          <el-icon class="back-icon"><ArrowLeft /></el-icon>
+          返回
+        </el-button>
+      </div>
       <div class="main-card paper-card">
         <div class="detail-layout">
           <!-- 左：封面 -->
@@ -301,6 +317,14 @@ watch(bookId, () => {
 </template>
 
 <style scoped>
+.back-row {
+  margin-bottom: 4px;
+}
+
+.back-icon {
+  margin-right: 4px;
+}
+
 .main-card {
   padding: 24px;
 }
