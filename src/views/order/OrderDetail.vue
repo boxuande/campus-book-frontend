@@ -183,11 +183,11 @@ onMounted(load)
           </div>
         </div>
 
-        <!-- 对方信息：点击跳聊天 -->
+        <!-- 对方信息：点击跳聊天（带昵称供聊天页头部展示） -->
         <div
           v-if="counterparty"
           class="section user"
-          @click="router.push(`/message/chat/${counterparty.id}`)"
+          @click="router.push({ path: `/message/chat/${counterparty.id}`, query: { name: counterparty.name } })"
         >
           <el-avatar :size="40">{{ (counterparty.name || '对')[0] }}</el-avatar>
           <div>

@@ -2,6 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { getBookList, BOOK_CATEGORIES, type BookQuery, type BookVO } from '@/api/book'
+import { fmtAmount } from '@/views/order/status'
 import EmptyState from '@/components/EmptyState.vue'
 
 const router = useRouter()
@@ -99,7 +100,7 @@ onMounted(load)
             <img class="cover" :src="book.coverImg" :alt="book.title" loading="lazy" />
             <div class="info">
               <p class="title" :title="book.title">{{ book.title }}</p>
-              <p class="price">¥{{ book.price }}</p>
+              <p class="price">¥{{ fmtAmount(book.price) }}</p>
               <p class="meta">
                 <span>{{ book.sellerNickname || '匿名卖家' }}</span>
                 <span>{{ book.createTime?.slice(0, 10) }}</span>
