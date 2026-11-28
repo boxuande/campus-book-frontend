@@ -1,10 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getToken } from '@/utils/auth'
+import { h } from 'vue'
 
-/** 占位页面：正式页面后续实现 */
-const Placeholder = {
-  template: '<main style="display:grid;place-items:center;min-height:60vh"><p>页面建设中</p></main>',
-}
+/** 占位页面：正式页面后续实现（目前仅剩 /user/profile） */
+const Placeholder = { render: () => h('main', { style: 'display:grid;place-items:center;min-height:60vh' }, '页面建设中') }
 
 /** 路由表：公开路由无 meta；需登录路由 meta.requiresAuth = true */
 const router = createRouter({
@@ -33,7 +32,7 @@ const router = createRouter({
     {
       path: '/book/my',
       name: 'book-my',
-      component: Placeholder,
+      component: () => import('@/views/book/MyBooks.vue'),
       meta: { requiresAuth: true },
     },
     {

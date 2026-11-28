@@ -1,12 +1,17 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
-import { RouterView } from 'vue-router'
+import { computed, onMounted, onUnmounted } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useUnreadStore } from '@/stores/unread'
 import { getToken } from '@/utils/auth'
+import NavBar from '@/components/NavBar.vue'
 
+const route = useRoute()
 const userStore = useUserStore()
 const unreadStore = useUnreadStore()
+
+/** 登录/注册页不显示导航 */
+const showNav = computed(() => route.path !== '/login' && route.path !== '/register')
 
 let pollTimer: number | undefined
 
@@ -30,5 +35,6 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <NavBar v-if="showNav" />
   <RouterView />
 </template>

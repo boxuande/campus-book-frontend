@@ -1,4 +1,30 @@
-/* 全局基础样式：重置脚手架演示样式，布局交给各页面/布局组件 */
+/* 设计 token：书卷暖色风（靛青主色 + 米白纸感底）。
+   用 html:root 提高优先级，压过 element-plus 的 :root 默认值（无论引入顺序） */
+html:root {
+  /* 主色：靛青，覆盖 element-plus 默认蓝（light-N 为主色混白的官方梯度） */
+  --el-color-primary: #2f5d7c;
+  --el-color-primary-light-3: #6d8da3;
+  --el-color-primary-light-5: #97aebe;
+  --el-color-primary-light-7: #c1cfd8;
+  --el-color-primary-light-8: #d6dfe5;
+  --el-color-primary-light-9: #eaeff2;
+  --el-color-primary-dark-2: #264a63;
+
+  /* 纸感底色与暖色描边/填充 */
+  --el-bg-color-page: #faf7f2;
+  --el-border-color-extra-light: #f3efe8;
+  --el-border-color-lighter: #eae4da;
+  --el-border-color-light: #e0d9cd;
+  --el-fill-color-light: #f5f1ea;
+  --el-fill-color-lighter: #f8f4ee;
+
+  /* 项目自定义 token */
+  --price-color: #b5502e;
+  --paper-card-bg: #fffdf9;
+  --paper-radius: 12px;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+}
+
 *,
 *::before,
 *::after {
@@ -17,10 +43,30 @@ body {
     'Microsoft YaHei', Arial, sans-serif;
   font-size: 14px;
   color: var(--el-text-color-primary, #303133);
-  background-color: var(--el-bg-color-page, #f2f3f5);
+  background-color: var(--el-bg-color-page, #faf7f2);
   -webkit-font-smoothing: antialiased;
 }
 
 a {
   text-decoration: none;
+}
+
+/* 页面容器统一两档：宽 1200（列表）/ 窄 960（详情） */
+.page-wide,
+.page-narrow {
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+.page-wide {
+  max-width: 1200px;
+}
+.page-narrow {
+  max-width: 960px;
+}
+
+/* 纸感卡片底：全局通用 */
+.paper-card {
+  background: var(--paper-card-bg);
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: var(--paper-radius);
 }

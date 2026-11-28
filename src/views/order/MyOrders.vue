@@ -143,9 +143,11 @@ onMounted(load)
             class="order-card"
             @click="router.push(`/order/detail/${o.id}`)"
           >
-            <img class="cover" :src="o.bookCoverImg" :alt="o.bookTitle" loading="lazy" />
+            <img v-if="o.bookCoverImg" class="cover" :src="o.bookCoverImg" :alt="o.bookTitle" loading="lazy" />
+            <!-- 商品被卖家删除后无封面，占位避免裂图 -->
+            <div v-else class="cover" aria-hidden="true"></div>
             <div class="mid">
-              <p class="title">{{ o.bookTitle }}</p>
+              <p class="title">{{ o.bookTitle || '商品已删除' }}</p>
               <p class="meta">
                 <span>{{ fmtTime(o.createTime) }}</span>
                 <span>·</span>

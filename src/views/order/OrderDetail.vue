@@ -174,11 +174,17 @@ onMounted(load)
           </p>
         </div>
 
-        <!-- 商品信息：点击跳商品详情 -->
+        <!-- 商品信息：点击跳商品详情（商品被删除后后端不返回封面/书名，兜底展示） -->
         <div class="section book" @click="router.push(`/book/detail/${detail.bookId}`)">
-          <img class="book-cover" :src="detail.bookCoverImg" :alt="detail.bookTitle" />
+          <img
+            v-if="detail.bookCoverImg"
+            class="book-cover"
+            :src="detail.bookCoverImg"
+            :alt="detail.bookTitle"
+          />
+          <div v-else class="book-cover" aria-hidden="true"></div>
           <div>
-            <p class="book-title">{{ detail.bookTitle }}</p>
+            <p class="book-title">{{ detail.bookTitle || '商品已删除' }}</p>
             <p class="book-hint">点击查看商品详情</p>
           </div>
         </div>

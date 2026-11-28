@@ -72,6 +72,45 @@ export function updateBook(id: number | string, data: BookPublishPayload) {
   return request.put<null, null>(`/book/update/${id}`, data)
 }
 
+/** 删除自己的图书（后端 DELETE /api/book/:id，逻辑删除） */
+export function deleteBook(id: number | string) {
+  return request.delete<null, null>(`/book/${id}`)
+}
+
+/** 我发布的图书项（后端 MyBookVO） */
+export interface MyBookVO {
+  id: number
+  title: string
+  price: string
+  coverImg: string
+  category: string
+  viewCount: number
+  createTime: string
+  sellerId: number
+  /** 0已下架/1在售中/2已售出 */
+  status: number
+  /** 后端拼好的状态文字 */
+  statusText: string
+}
+
+/** 我发布的图书列表（后端 GET /api/book/my，status 可筛） */
+export function getMyBooks(params: { pageNum?: number; pageSize?: number; status?: number }) {
+  return request.get<PageResult<MyBookVO>, PageResult<MyBookVO>>('/book/my', { params })
+}
+
+/** 下架/上架/标记售出：均仅卖家可调 */
+export function offlineBook(id: number | string) {
+  return request.put<null, null>(`/book/offline/${id}`)
+}
+
+export function onlineBook(id: number | string) {
+  return request.put<null, null>(`/book/online/${id}`)
+}
+
+export function markBookSold(id: number | string) {
+  return request.put<null, null>(`/book/sold/${id}`)
+}
+
 /** 图片上传：后端限 jpg/jpeg/png ≤5MB，返回 /uploads/... 相对路径 */
 export function uploadFile(file: File) {
   const form = new FormData()

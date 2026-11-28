@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { getBookList, BOOK_CATEGORIES, type BookQuery, type BookVO } from '@/api/book'
 import { fmtAmount } from '@/views/order/status'
 import EmptyState from '@/components/EmptyState.vue'
+import BookCover from '@/components/BookCover.vue'
 
 const router = useRouter()
 
@@ -50,8 +51,8 @@ onMounted(load)
 
 <template>
   <!-- 搜索栏：点搜索/改筛选都回到第 1 页重新请求 -->
-  <div class="list-page">
-    <el-card shadow="never" class="filter-bar">
+  <div class="list-page page-wide">
+    <div class="filter-bar paper-card">
       <div class="filters">
         <el-input
           v-model="query.keyword"
@@ -80,7 +81,7 @@ onMounted(load)
           搜索
         </el-button>
       </div>
-    </el-card>
+    </div>
 
     <div v-loading="loading" class="grid-wrap">
       <el-row :gutter="16" v-if="list.length > 0">
@@ -92,21 +93,21 @@ onMounted(load)
           :md="12"
           :lg="6"
         >
-          <el-card
-            shadow="hover"
-            class="book-card"
-            @click="router.push(`/book/detail/${book.id}`)"
-          >
-            <img class="cover" :src="book.coverImg" :alt="book.title" loading="lazy" />
-            <div class="info">
+          <div class="book-card paper-card" @click="router.push(`/book/detail/${book.id}`)">
+            <BookCover :src="book.coverImg" :title="book.title" size="sm" />
+            <div class="card-body">
               <p class="title" :title="book.title">{{ book.title }}</p>
+              <p class="meta-row">
+                <span class="chip">{{ book.category }}</span>
+                <span class="views">{{ book.viewCount }} 人浏览</span>
+              </p>
               <p class="price">¥{{ fmtAmount(book.price) }}</p>
               <p class="meta">
                 <span>{{ book.sellerNickname || '匿名卖家' }}</span>
                 <span>{{ book.createTime?.slice(0, 10) }}</span>
               </p>
             </div>
-          </el-card>
+          </div>
         </el-col>
       </el-row>
       <EmptyState v-else description="没有找到相关图书，换个关键词试试" />
@@ -127,14 +128,9 @@ onMounted(load)
 </template>
 
 <style scoped>
-.list-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
 .filter-bar {
-  margin-bottom: 16px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
 }
 
 .filters {
@@ -158,31 +154,57 @@ onMounted(load)
 }
 
 .book-card {
+  overflow: hidden;
   cursor: pointer;
   margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.cover {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 4px;
-  background: var(--el-fill-color-light);
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(80, 62, 30, 0.09);
+  border-color: var(--el-border-color-light);
 }
 
-.info {
-  padding: 8px 2px 2px;
+.card-body {
+  padding: 10px 12px 12px;
 }
 
 .title {
   font-weight: 600;
+  line-height: 1.4;
+  height: 2.8em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.chip {
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-lighter);
+  color: var(--el-text-color-secondary);
+}
+
+.views {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
 }
 
 .price {
-  color: var(--el-color-danger);
+  color: var(--price-color);
+  font-size: 17px;
   font-weight: 700;
   margin: 4px 0;
 }
