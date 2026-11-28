@@ -57,13 +57,13 @@ const router = createRouter({
     {
       path: '/message/conversations',
       name: 'message-conversations',
-      component: Placeholder,
+      component: () => import('@/views/message/Conversations.vue'),
       meta: { requiresAuth: true },
     },
     {
       path: '/message/chat/:userId',
       name: 'message-chat',
-      component: Placeholder,
+      component: () => import('@/views/message/Chat.vue'),
       meta: { requiresAuth: true },
     },
     {

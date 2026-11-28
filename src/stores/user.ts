@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import request from '@/utils/request'
 import { removeToken } from '@/utils/auth'
+import { useUnreadStore } from '@/stores/unread'
 import router from '@/router'
 
 /** 后端 UserVO（不含密码），返回体字段以登录/详情接口为准 */
@@ -30,10 +31,11 @@ export const useUserStore = defineStore('user', () => {
     return data
   }
 
-  /** 退出登录：清 token + 清用户信息 + 跳登录页 */
+  /** 退出登录：清 token + 清用户信息 + 清未读数 + 跳登录页 */
   function logout(): void {
     removeToken()
     userInfo.value = null
+    useUnreadStore().clear()
     router.push('/login')
   }
 
