@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getBookList, type BookQuery, type BookVO } from '@/api/book'
+import { getBookList, BOOK_CATEGORIES, type BookQuery, type BookVO } from '@/api/book'
 import EmptyState from '@/components/EmptyState.vue'
 
 const router = useRouter()
-/** 分类选项（与发布页保持一致的一组值） */
-const CATEGORIES = ['教材', '考研', '小说', '其他'] as const
 
 const SORT_OPTIONS = [
   { value: 'newest', label: '最新发布' },
@@ -68,7 +66,7 @@ onMounted(load)
           class="filter-item"
           @change="() => { query.pageNum = 1; load() }"
         >
-          <el-option v-for="c in CATEGORIES" :key="c" :label="c" :value="c" />
+          <el-option v-for="c in BOOK_CATEGORIES" :key="c" :label="c" :value="c" />
         </el-select>
         <el-select
           v-model="query.sortBy"

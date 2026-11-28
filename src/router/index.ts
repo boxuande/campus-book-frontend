@@ -27,7 +27,7 @@ const router = createRouter({
     {
       path: '/book/publish',
       name: 'book-publish',
-      component: Placeholder,
+      component: () => import('@/views/book/Publish.vue'),
       meta: { requiresAuth: true },
     },
     {

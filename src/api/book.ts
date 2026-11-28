@@ -49,3 +49,32 @@ export interface BookDetailVO extends BookVO {
 export function getBookDetail(id: number | string) {
   return request.get<BookDetailVO, BookDetailVO>(`/book/detail/${id}`)
 }
+
+/** 分类固定选项（发布/列表共用，后端校验这四个值） */
+export const BOOK_CATEGORIES = ['教材', '考研', '小说', '其他'] as const
+
+/** 发布/编辑请求体（后端 BookPublishDTO / BookUpdateDTO） */
+export interface BookPublishPayload {
+  title: string
+  category: string
+  price: number
+  originalPrice?: number
+  coverImg: string
+  description?: string
+}
+
+export function publishBook(data: BookPublishPayload) {
+  return request.post<number, number>('/book/publish', data)
+}
+
+/** 编辑为部分更新，后端 PUT /api/book/update/:id */
+export function updateBook(id: number | string, data: BookPublishPayload) {
+  return request.put<null, null>(`/book/update/${id}`, data)
+}
+
+/** 图片上传：后端限 jpg/jpeg/png ≤5MB，返回 /uploads/... 相对路径 */
+export function uploadFile(file: File) {
+  const form = new FormData()
+  form.append('file', file)
+  return request.post<string, string>('/file/upload', form)
+}
